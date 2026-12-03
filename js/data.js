@@ -1,0 +1,62 @@
+const projectsData = [
+  {
+    id: "echoes-of-ember",
+    title: "Echoes of Ember",
+    category: "Gameplay & AI",
+    role: "Gameplay Engineer · Solo prototype",
+    summary: "A compact action prototype built around readable enemy intent and a responsive, modular combat loop.",
+    stack: ["Unity", "C#", "State Machines"],
+    media: { glyph: "E / 01", label: "COMBAT SYSTEMS", background: "#211b13", color: "#e5a93c" },
+    itchUrl: "https://itch.io/",
+    githubUrl: "https://github.com/",
+    problem: "Enemy behaviors felt difficult to read during fast encounters, and tightly coupled combat logic made tuning risky.",
+    solution: "Separated enemy decision-making from attack execution with explicit states and event-based combat signals. Added configurable anticipation windows so encounter pacing could be tuned without changing core behavior.",
+    mechanics: ["Composable enemy state machine with interruptible attacks", "Telegraphed attack timing and player feedback", "Data-driven tuning for damage, recovery, and stagger"],
+    codeSnippet: "if (targetInRange && attackCooldown.IsReady)\\n{\\n    stateMachine.RequestTransition(EnemyState.Windup);\\n    combatEvents.RaiseAttackStarted(this);\\n}"
+  },
+  {
+    id: "wayfinder-lab",
+    title: "Wayfinder Lab",
+    category: "Gameplay & AI",
+    role: "AI & Systems Engineer · Technical demo",
+    summary: "An interactive navigation sandbox comparing pathfinding strategies across dynamic obstacle layouts.",
+    stack: ["Unity", "C#", "A* Search"],
+    media: { glyph: "A*", label: "NAVIGATION STUDY", background: "#111e20", color: "#73c7b2" },
+    itchUrl: "https://itch.io/",
+    githubUrl: "https://github.com/",
+    problem: "It was hard to understand why agents took a route or how navigation changed when the environment became crowded.",
+    solution: "Built a visual sandbox with a grid-based A* solver, configurable heuristics, and live path overlays. Agent movement is decoupled from path planning so different steering behaviors can reuse the same route data.",
+    mechanics: ["A* path search with selectable heuristic weights", "Live visualization of explored nodes and final routes", "Dynamic obstacle updates and agent steering"],
+    codeSnippet: "var next = openSet.PopLowestScore();\\nif (next == goal)\\n    return ReconstructPath(cameFrom, goal);\\n\\nforeach (var neighbor in GetWalkableNeighbors(next))\\n    EvaluateNeighbor(neighbor, next);"
+  },
+  {
+    id: "forge-tools",
+    title: "Forge Tools",
+    category: "Tools & Architecture",
+    role: "Tools Programmer · Editor extension",
+    summary: "A lightweight Unity editor workflow for validating scene content and catching setup issues before play mode.",
+    stack: ["Unity Editor", "C#", "Tooling"],
+    media: { glyph: "ƒ / 03", label: "EDITOR WORKFLOW", background: "#1d171a", color: "#d68d91" },
+    itchUrl: "https://itch.io/",
+    githubUrl: "https://github.com/",
+    problem: "Repeated manual scene checks were easy to skip and produced inconsistent handoffs between level iteration and gameplay.",
+    solution: "Created an editor-side validation pass that checks required references, naming conventions, and common scene setup rules. Results are grouped by severity with direct context to help authors fix issues in place.",
+    mechanics: ["One-click scene validation with actionable results", "Extensible rule checks for project-specific conventions", "Editor workflow that keeps validation out of runtime builds"],
+    codeSnippet: "[MenuItem(\"Tools/Forge/Validate Active Scene\")]\\nprivate static void ValidateActiveScene()\\n{\\n    var report = SceneValidator.Run(EditorSceneManager.GetActiveScene());\\n    ValidationWindow.Show(report);\\n}"
+  },
+  {
+    id: "tideline",
+    title: "Tideline",
+    category: "3D & Audio",
+    role: "Technical Designer · Atmospheric study",
+    summary: "A small 3D exploration scene where spatial audio and environmental cues guide discovery without UI markers.",
+    stack: ["Unity", "C#", "Spatial Audio"],
+    media: { glyph: "≈ / 04", label: "SPATIAL EXPERIENCE", background: "#121a22", color: "#82aeca" },
+    itchUrl: "https://itch.io/",
+    githubUrl: "https://github.com/",
+    problem: "Exploration prompts and conventional markers pulled attention away from the environment and made navigation feel overly explicit.",
+    solution: "Used distance-aware audio layers and responsive environmental cues to support player orientation. Kept the audio controller independent from scene triggers so the mix could react smoothly to multiple sources.",
+    mechanics: ["Distance-based ambience with smooth transitions", "Layered environmental audio cues", "Trigger-driven discovery moments without HUD prompts"],
+    codeSnippet: "var blend = Mathf.InverseLerp(farDistance, nearDistance, distance);\\nvar targetVolume = Mathf.Lerp(minVolume, maxVolume, blend);\\nsource.volume = Mathf.MoveTowards(\\n    source.volume, targetVolume, fadeSpeed * Time.deltaTime);"
+  }
+];

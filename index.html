@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="description"
+    content="Game developer and systems designer building gameplay systems and interactive experiences.">
+  <title>Game Developer &amp; Systems Designer — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="Portfolio home">MK<span>.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="#approach">Approach</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="availability" href="#contact"><span class="availability-dot"></span> Available for opportunities</a>
+  </header>
+
+  <main>
+    <section class="hero page-shell" id="home" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="eyebrow-line"></span> GAMEPLAY ENGINEERING · SYSTEMS DESIGN</p>
+      <h1 id="hero-title">Game Developer<br>&amp; Systems Designer<span class="accent">.</span></h1>
+      <p class="hero-copy">Building gameplay systems and interactive 3D/2D
+        experiences in Unity and C#.</p>
+      <figure class="hero-portrait">
+        <div class="portrait-frame">
+          <div class="portrait-placeholder" aria-hidden="true">
+          </div>
+          <img class="portrait-image" src="assets/media/profile.jpg" alt="Portrait of Your Name">
+        </div>
+      </figure>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#projects">View Projects <span aria-hidden="true">↓</span></a>
+        <a class="button button-secondary" href="https://stixkno.itch.io/" target="_blank" rel="noreferrer">Itch.io
+          <span aria-hidden="true">↗</span></a>
+        <a class="button button-secondary" href="https://github.com/StixKnowledge" target="_blank"
+          rel="noreferrer">Github
+          <span aria-hidden="true">↗</span></a>
+        <a class="button button-secondary" href="assets/docs/resume.pdf" download>Download Resume <span
+            aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-meta" aria-label="Profile highlights">
+        <span>UNITY · C#</span><span>GAMEPLAY SYSTEMS</span><span>PROTOTYPE TO POLISH</span>
+      </div>
+      <a class="scroll-cue" href="#projects"><span></span> Scroll to explore</a>
+    </section>
+
+    <section class="projects-section page-shell" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SELECTED WORK <span class="muted">/ 2022—2025</span></p>
+          <h2 id="projects-title">Projects<span class="accent">.</span></h2>
+        </div>
+        <p class="section-intro">A selection of systems, experiments, and playable ideas. Select a project for the
+          engineering story.</p>
+      </div>
+      <div class="filter-list" role="group" aria-label="Filter projects by category">
+        <button class="filter-button is-active" type="button" data-filter="All" aria-pressed="true">All <span
+            class="filter-count" data-count="All"></span></button>
+        <button class="filter-button" type="button" data-filter="Gameplay &amp; AI" aria-pressed="false">Gameplay &amp;
+          AI <span class="filter-count" data-count="Gameplay &amp; AI"></span></button>
+        <button class="filter-button" type="button" data-filter="Tools &amp; Architecture" aria-pressed="false">Tools
+          &amp; Architecture <span class="filter-count" data-count="Tools &amp; Architecture"></span></button>
+        <button class="filter-button" type="button" data-filter="3D &amp; Audio" aria-pressed="false">3D &amp; Audio
+          <span class="filter-count" data-count="3D &amp; Audio"></span></button>
+      </div>
+      <div class="project-grid" id="project-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="approach-section" id="approach" aria-labelledby="approach-title">
+      <div class="page-shell">
+        <div class="section-heading approach-heading">
+          <div>
+            <p class="eyebrow">HOW I BUILD <span class="muted">/ ENGINEERING NOTES</span></p>
+            <h2 id="approach-title">Good games need<br>good foundations<span class="accent">.</span></h2>
+          </div>
+          <p class="section-intro">I connect the feel of a mechanic to the systems underneath it: observable, testable,
+            and designed to evolve with the game.</p>
+        </div>
+        <div class="approach-grid">
+          <article class="approach-card">
+            <span class="approach-index">01 / GAMEPLAY</span>
+            <h3>Systems that stay responsive</h3>
+            <p>Build modular mechanics with clear ownership, event-driven communication, and predictable state
+              transitions.</p>
+            <ul>
+              <li>Combat &amp; interaction loops</li>
+              <li>State machines &amp; ability systems</li>
+              <li>Gameplay iteration in Unity</li>
+            </ul>
+          </article>
+          <article class="approach-card">
+            <span class="approach-index">02 / AI &amp; TOOLS</span>
+            <h3>Make complexity legible</h3>
+            <p>Turn decision-making and production workflows into systems that are measurable, debuggable, and easy to
+              tune.</p>
+            <ul>
+              <li>Navigation &amp; agent behaviors</li>
+              <li>Editor tooling &amp; automation</li>
+              <li>Profiling and data-driven tuning</li>
+            </ul>
+          </article>
+          <article class="approach-card">
+            <span class="approach-index">03 / PIPELINE</span>
+            <h3>Close the loop with the team</h3>
+            <p>Keep code, content, and feedback moving together through small builds and reliable handoffs.</p>
+            <ul>
+              <li>Git workflows &amp; code reviews</li>
+              <li>Technical design documentation</li>
+              <li>Cross-discipline collaboration</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact-section page-shell" id="contact">
+    <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
+    <div class="contact-main">
+      <h2>Let's build something<br>worth playing<span class="accent">.</span></h2>
+      <div class="contact-actions">
+        <a class="email-link" href="mailto:barbietomarkjohn@gmail.com">barbietomarkjohn@gmail.com <span
+            aria-hidden="true">↗</span></a>
+        <button class="copy-button" id="copy-email" type="button" data-email="hello@example.com">Copy email</button>
+        <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="current-year"></span> MK · GAME DEVELOPER</span>
+      <a href="#home">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="case-modal" id="case-modal" aria-labelledby="modal-title">
+    <div class="modal-header">
+      <p class="eyebrow" id="modal-category"></p>
+      <button class="modal-close" type="button" aria-label="Close case study">×</button>
+    </div>
+    <div class="modal-content" id="modal-content"></div>
+  </dialog>
+</body>
+
+</html>
