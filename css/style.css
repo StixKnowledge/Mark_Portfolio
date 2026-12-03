@@ -652,7 +652,7 @@ p {
 .approach-card li::before {
   padding-right: 8px;
   color: var(--accent);
-  content: "—";
+  content: "\2014";
 }
 
 .contact-section {
