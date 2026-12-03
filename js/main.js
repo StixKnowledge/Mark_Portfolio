@@ -23,9 +23,15 @@ function renderProjects(category = "All") {
     ? projectsData
     : projectsData.filter((project) => project.category === category);
 
-  projectGrid.innerHTML = visibleProjects.map((project) => `
-    <article class="project-card">
+  projectGrid.innerHTML = visibleProjects.map((project) => {
+    const imageMarkup = project.media.image
+      ? `<img class="project-image" src="${escapeHtml(project.media.image)}" alt="${escapeHtml(project.media.alt)}">`
+      : "";
+
+    return `
+    <article class="project-card" data-project-id="${escapeHtml(project.id)}" tabindex="0" aria-label="Open ${escapeHtml(project.title)} case study">
       <div class="project-art" style="--art-bg:${escapeHtml(project.media.background)};--art-color:${escapeHtml(project.media.color)}" aria-label="${escapeHtml(project.media.label)} abstract project artwork">
+        ${imageMarkup}
         <span class="art-glyph" aria-hidden="true">${escapeHtml(project.media.glyph)}</span>
         <span class="art-label">${escapeHtml(project.media.label)}</span>
       </div>
@@ -39,7 +45,12 @@ function renderProjects(category = "All") {
         </div>
       </div>
     </article>
-  `).join("");
+  `;
+  }).join("");
+
+  projectGrid.querySelectorAll(".project-image").forEach((image) => {
+    image.addEventListener("error", () => image.remove(), { once: true });
+  });
 }
 
 function renderFilterCounts() {
@@ -63,11 +74,10 @@ function openCaseStudy(project) {
       <section><h3>The challenge</h3><p>${escapeHtml(project.problem)}</p></section>
       <section><h3>What I built</h3><p>${escapeHtml(project.solution)}</p></section>
       <section><h3>Systems &amp; mechanics</h3><ul class="mechanics-list">${project.mechanics.map((mechanic) => `<li>${escapeHtml(mechanic)}</li>`).join("")}</ul></section>
-      <section><h3>Implementation note</h3><pre class="code-block"><code>${escapeHtml(project.codeSnippet.replace(/\\n/g, "\n"))}</code></pre></section>
     </div>
     <div class="modal-links">
       <a href="${escapeHtml(project.itchUrl)}" target="_blank" rel="noreferrer">Play / project page ↗</a>
-      <a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noreferrer">Source / GitHub ↗</a>
+      ${project.category === "System & Gameplay" ? "" : `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noreferrer">Source / GitHub ↗</a>`}
     </div>
   `;
   caseModal.showModal();
@@ -86,9 +96,17 @@ filterButtons.forEach((button) => {
 });
 
 projectGrid.addEventListener("click", (event) => {
-  const caseButton = event.target.closest("[data-project-id]");
-  if (!caseButton) return;
-  const project = projectsData.find((item) => item.id === caseButton.dataset.projectId);
+  const card = event.target.closest(".project-card");
+  if (!card || event.target.closest("a, button")) return;
+  const project = projectsData.find((item) => item.id === card.dataset.projectId);
+  if (project) openCaseStudy(project);
+});
+
+projectGrid.addEventListener("keydown", (event) => {
+  const card = event.target.closest(".project-card");
+  if (!card || event.target !== card || !["Enter", " "].includes(event.key)) return;
+  event.preventDefault();
+  const project = projectsData.find((item) => item.id === card.dataset.projectId);
   if (project) openCaseStudy(project);
 });
 

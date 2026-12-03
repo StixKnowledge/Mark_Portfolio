@@ -9,7 +9,7 @@ Open `index.html` in a browser, or serve this folder with any static file server
 ## Update the portfolio
 
 1. Replace the sample projects in `js/data.js`. Keep each project's `id`, `title`, `category`, `role`, `summary`, `stack`, `media`, `itchUrl`, `githubUrl`, `problem`, `solution`, `mechanics`, and `codeSnippet` fields. Categories should match one of the filter labels in `index.html`.
-2. Add gameplay `.mp4` clips under `assets/media/` and point the relevant project's `media` field at the clip. Use optimized, short clips and provide a poster image or fallback artwork for browsers that do not autoplay video. The included project cards currently use CSS artwork and do not require media files.
+2. To show a project photo or screenshot, copy an optimized `.jpg`, `.png`, or `.webp` image into `assets/media/`. In that project's `media` object in `js/data.js`, set `image` to its relative path (for example, `assets/media/echoes-of-ember.jpg`) and update `alt` with a brief description. Leave `image` empty to use the built-in artwork. Project cards currently support still images; gameplay `.mp4` clips need additional video markup and JavaScript before they can be used.
 3. Replace the sample GitHub and itch.io links, update the GitHub button in `index.html`, and change `hello@example.com` in `index.html` to your contact address.
 4. Add your PDF resume at `assets/docs/resume.pdf` so the Download Resume button points to a real file.
 5. To add your profile photo, save it as `assets/media/profile.jpg`. In `index.html`, replace the `.portrait-placeholder` div inside `.portrait-frame` with `<img class="portrait-image" src="assets/media/profile.jpg" alt="Portrait of Your Name">`. Update the alt text with your name; the image styling is already in `css/style.css`.
